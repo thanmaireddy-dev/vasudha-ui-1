@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — Vasudha Stay Inn
+   Beige · deep plum · gold · a whisper of rose
+------------------------------------------------------------------- */
+@theme {
+  --color-plum-950: #190a17;
+  --color-plum-900: #261024;
+  --color-plum-800: #371833;
+  --color-plum-700: #4b2245;
+  --color-plum-600: #66325e;
+  --color-plum-400: #a2789a;
+
+  --color-beige-50: #fcf8f2;
+  --color-beige-100: #f6efe4;
+  --color-beige-200: #ece1d0;
+  --color-beige-300: #dccbb3;
+  --color-beige-400: #c4ae90;
+
+  --color-gold-200: #f0dfb8;
+  --color-gold-300: #e2c88d;
+  --color-gold-400: #cfa962;
+  --color-gold-500: #b48a43;
+  --color-gold-700: #765820;
+
+  --color-rose-100: #f8e7e6;
+  --color-rose-200: #f0d2d4;
+  --color-rose-300: #e2b1b8;
+  --color-rose-500: #a85a6d;
+
+  --color-ink: #24131f;
+  --color-muted: #66545f;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-soft: 0 24px 60px -28px rgb(25 10 23 / 0.35);
+  --shadow-glow: 0 0 0 1px rgb(226 200 141 / 0.7), 0 18px 50px -12px rgb(207 169 98 / 0.55);
+}
+
+@theme inline {
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Base
+------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--color-plum-950);
+}
+
+body {
+  background: var(--color-beige-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--color-rose-200);
+  color: var(--color-plum-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-400);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Editorial type helpers */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+}
+
+.text-gold-sheen {
+  background: linear-gradient(100deg, var(--color-gold-200), var(--color-gold-400) 45%, var(--color-gold-200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   Scroll reveal
+------------------------------------------------------------------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.9s var(--ease-luxe),
+    transform 0.9s var(--ease-luxe);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   Cinematic journey (home hero)
+   Scroll progress is written to CSS variables by Journey.tsx
+------------------------------------------------------------------- */
+.journey {
+  --s1: 1;
+  --o1: 1;
+  --t1: 1;
+  --s2: 1.02;
+  --t2: 0;
+  --d2: 0;
+  --t3: 0;
+  --o4: 0;
+  --s4: 1.25;
+  --t4: 0;
+}
+
+.j-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.j-facade {
+  opacity: var(--o1);
+  transform: scale(var(--s1));
+  transform-origin: 74% 92%;
+}
+.j-corridor {
+  transform: scale(var(--s2));
+  transform-origin: 50% 56%;
+}
+.j-corridor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-plum-950);
+  opacity: var(--d2);
+}
+.j-room {
+  opacity: var(--o4);
+  transform: scale(var(--s4));
+  transform-origin: 50% 60%;
+}
+@media (min-width: 768px) {
+  .j-facade {
+    transform-origin: 82% 92%;
+  }
+}
+
+.j-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.j-panel a,
+.j-panel form {
+  pointer-events: auto;
+}
+.j-p1 {
+  opacity: var(--t1);
+  transform: translateY(calc((1 - var(--t1)) * -28px));
+}
+.j-p2 {
+  opacity: var(--t2);
+  transform: translateY(calc((1 - var(--t2)) * 28px));
+}
+.j-p3 {
+  opacity: var(--t3);
+  transform: translateY(calc((1 - var(--t3)) * 28px));
+}
+.j-p4 {
+  opacity: var(--t4);
+  transform: translateY(calc((1 - var(--t4)) * 28px));
+}
+
+/* Native date inputs, dressed for the booking bar */
+.date-field::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+   3D tilt cards
+------------------------------------------------------------------- */
+.tilt {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-luxe);
+  transform-style: preserve-3d;
+}
+.tilt[data-active="true"] {
+  transition-duration: 0.12s;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+.scroll-cue {
+  animation: drift 2.4s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion: no zooms, no tilt, content always visible
+------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .j-facade,
+  .j-corridor,
+  .j-room,
+  .j-panel,
+  .tilt {
+    transform: none !important;
+  }
+  .scroll-cue {
+    animation: none;
+  }
+}
