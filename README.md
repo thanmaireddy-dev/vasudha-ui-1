@@ -40,6 +40,12 @@ src/
     rooms/page.tsx        Rooms list (filters, comparison table)
     rooms/[id]/page.tsx   Room details (static: deluxe, executive, suite)
     gallery/page.tsx      Gallery (filters, lightbox)
+    about/page.tsx        About (story, highlights, arrival)
+    offers/page.tsx       Offers (weekend, extended, group stays)
+    location/page.tsx     Location (area map, landmarks, directions)
+    contact/page.tsx      Contact (validated enquiry form, phone, WhatsApp, email)
+    policies/page.tsx     Policies (tabs) + FAQ
+    booking/page.tsx      Five-step booking flow (mock)
     layout.tsx            fonts, skip link, header, footer
     page.tsx              Home
     not-found.tsx         404
@@ -49,8 +55,14 @@ src/
     home/                 Journey (cinematic hero), RoomTour, BookingBar, HomeSections
     rooms/                RoomsExplorer, RoomCompare, RoomGallery, StayCard, HelpChoosing
     gallery/              GalleryGrid
+    forms/                Field (label, hint, error/valid states)
+    location/             AreaMap
+    contact/              ContactForm
+    policies/             PolicyTabs
+    booking/              BookingFlow
     ui/                   Button, Icon, Reveal, TiltCard, SectionHeading, AmbientVideo, Lightbox
-  data/                   site.ts, rooms.ts, amenities.ts, media.ts (static content)
+  data/                   site.ts, rooms.ts, amenities.ts, media.ts, policies.ts (static content)
+  lib/validation.ts       field validators + date helpers (UTC-safe)
 ```
 
 ## Design tokens
@@ -84,6 +96,11 @@ Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 
 | `RoomCompare` | Accessible comparison table (scrolls sideways on phones). |
 | `StayCard` | Sticky reservation card on room pages: dates, guests, live nights × rate estimate, hands off to `/booking`. |
 | `GalleryGrid` | Filterable masonry of photos and videos. |
+| `BookingFlow` | Five steps (dates & guests, room, guest details, payment option, confirmation). Seeded from the query string, so the booking bar and room pages land on the right step. Validates dates, room capacity and guest details; focus moves to each step heading and to the first error; mock reference `VSI-XXXXXX` with print and WhatsApp. |
+| `ContactForm` | Enquiry form with idle / error / valid states, errors on blur, a focusable error summary on submit, a character counter, the topic preset from `?enquiry=`, and a demo success panel. Nothing is sent. |
+| `Field` | Shared form field: label, required mark, hint, error message wired with `aria-invalid` / `aria-describedby`, gold check when valid. |
+| `PolicyTabs` | WAI-ARIA tabs (Arrow / Home / End keys) for hotel, booking, arrival and house policies. |
+| `AreaMap` | Illustrated SVG area map with landmarks; loads the Google Maps embed only when asked (no third-party cost on page load). |
 | `BookingBar` | Ivory check-availability form; validates dates and passes `checkin`, `checkout`, `guests`, `room` to `/booking`. |
 | `Header` | Transparent over the hero, frosted plum on scroll; mobile menu dialog with focus trap and Esc. |
 | `Footer` | Contact (phone, WhatsApp, email), address, site links. |
@@ -101,6 +118,7 @@ Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 
 - Alt text on all meaningful images (decorative layers use `alt=""`)
 - Text colours checked for WCAG AA against their backgrounds
 - Reduced-motion users get the content without zooms or tilt
+- Forms: real labels, required marks, inline errors linked by `aria-describedby`, an error summary that takes focus, and focus moved to the first invalid field
 
 ## Project phases
 
@@ -108,7 +126,7 @@ Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 
 |---|---|---|
 | **1. Foundation & cinematic Home** | Design system, fonts, layout shell, scroll-zoom journey, home sections, booking bar, 404, README | ✅ Done |
 | **2. Real footage + Rooms & Gallery** | Hotel footage on Home (room tour section, mobile journey), Rooms list with filters and comparison, Room details (photo mosaic, lightbox, amenities, video tour, booking card), Gallery (filters, photos + videos, lightbox) | ✅ Done |
-| **3. Content & booking screens** | About, Offers, Location (map + landmarks), Contact (validated form, phone, WhatsApp, email), Policies & FAQ, five-step Booking flow with mock confirmation | Planned |
+| **3. Content & booking screens** | About, Offers, Location (map + landmarks), Contact (validated form, phone, WhatsApp, email), Policies & FAQ, five-step Booking flow with mock confirmation | ✅ Done |
 | **4. Polish & hand-off** | Accessibility and responsive audit, performance (Lighthouse), before/after screenshots of every page, Lighthouse report screenshots, final README, Vercel deploy | Planned |
 
 ## Video assets
