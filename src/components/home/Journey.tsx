@@ -145,7 +145,7 @@ export function Journey() {
             <p className="eyebrow text-gold-300">Welcome to Vasudha · {site.region}</p>
             <h1 className="display mt-5 max-w-3xl text-[3.2rem] text-beige-50 sm:text-7xl lg:text-[6.2rem]">
               A stay worth
-              <br />
+              {" "}<br />
               <em className="text-gold-sheen font-normal">arriving for.</em>
             </h1>
             <p className="mt-6 max-w-md text-lg text-beige-100/85">
@@ -175,7 +175,7 @@ export function Journey() {
             <div className="ml-auto max-w-md rounded-2xl bg-plum-950/40 p-7 backdrop-blur-[3px] sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
               <h2 className="display text-5xl text-beige-50 drop-shadow-[0_4px_30px_rgb(0_0_0/0.45)] sm:text-6xl lg:text-7xl">
                 Make yourself
-                <br />
+                {" "}<br />
                 at home.
               </h2>
               <p className="mt-5 text-lg text-beige-50/90 drop-shadow-[0_2px_12px_rgb(0_0_0/0.6)]">
@@ -190,7 +190,7 @@ export function Journey() {
           <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 sm:px-8 lg:grid-cols-[1fr_1.15fr]">
             <h2 className="display text-center text-5xl text-beige-50 sm:text-6xl lg:text-left lg:text-7xl">
               Find your kind
-              <br />
+              {" "}<br />
               of stay.
             </h2>
             <ul className="grid gap-3 sm:grid-cols-3 lg:gap-4">

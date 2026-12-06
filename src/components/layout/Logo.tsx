@@ -7,7 +7,6 @@ export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
     <Link
       href="/"
       className="group flex items-center gap-3"
-      aria-label="Vasudha Stay Inn — home"
     >
       <svg
         width="34"
@@ -40,13 +39,14 @@ export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
           className={`font-display text-[1.35rem] tracking-[0.16em] uppercase ${onDark ? "text-beige-50" : "text-plum-900"}`}
         >
           Vasudha
-        </span>
+        </span>{" "}
         <span
           className={`mt-1 text-[0.58rem] tracking-[0.42em] uppercase ${onDark ? "text-gold-300" : "text-gold-700"}`}
         >
           Stay Inn · Jagtial
         </span>
       </span>
+      <span className="sr-only"> (home page)</span>
     </Link>
   );
 }

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { rooms, formatPrice, type Room } from "@/data/rooms";
 import { site } from "@/data/site";
@@ -36,8 +35,16 @@ const fits = (r: Room, s: Stay) => s.guests <= r.maxGuests * s.rooms;
 
 /* ------------------------------------------------------------------ */
 
-export function BookingFlow() {
-  const params = useSearchParams();
+/** Query values handed over by the booking bar or a room page (read on the server). */
+export type BookingQuery = { checkin?: string; checkout?: string; guests?: string; room?: string };
+type Query = { get(name: string): string | null };
+
+export function BookingFlow({ query = {} }: { query?: BookingQuery }) {
+  const params: Query = { get: (k) => query[k as keyof BookingQuery] ?? null };
+  return <BookingFlowView params={params} />;
+}
+
+function BookingFlowView({ params }: { params: Query }) {
 
   // Seed state from the query string once (from the booking bar or a room page).
   const [init] = useState(() => {

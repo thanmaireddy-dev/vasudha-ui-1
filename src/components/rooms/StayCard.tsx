@@ -35,7 +35,7 @@ export function StayCard({ room }: { room: Room }) {
   return (
     <aside
       aria-labelledby={`${id}-h`}
-      className="rounded-[1.6rem] border border-gold-300/60 bg-beige-50 p-7 shadow-soft"
+      className="rounded-[1.6rem] border border-gold-300/60 bg-beige-50 p-5 shadow-soft sm:p-7"
     >
       <h2 id={`${id}-h`} className="sr-only">
         Reserve the {room.name}
@@ -44,7 +44,7 @@ export function StayCard({ room }: { room: Room }) {
         From <span className="display text-4xl text-plum-900">{formatPrice(room.price)}</span> / night
       </p>
 
-      <div className="mt-6 grid grid-cols-2 gap-3">
+      <div className="mt-6 grid gap-3 min-[380px]:grid-cols-2">
         <div>
           <label htmlFor={`${id}-in`} className="eyebrow mb-1.5 block text-[0.6rem] text-muted">
             Check-in
@@ -76,7 +76,7 @@ export function StayCard({ room }: { room: Room }) {
             className={`${field} aria-invalid:border-rose-500`}
           />
         </div>
-        <div className="col-span-2">
+        <div className="min-[380px]:col-span-2">
           <label htmlFor={`${id}-g`} className="eyebrow mb-1.5 block text-[0.6rem] text-muted">
             Guests
           </label>

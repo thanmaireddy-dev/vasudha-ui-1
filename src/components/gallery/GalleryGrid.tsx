@@ -46,8 +46,8 @@ export function GalleryGrid() {
               type="button"
               onClick={() => setOpen(i)}
               className="group relative block h-full w-full overflow-hidden rounded-2xl bg-plum-900"
-              aria-label={`${g.type === "video" ? "Play video" : "Open photo"}: ${g.caption}`}
             >
+              <span className="sr-only">{g.type === "video" ? "Play video:" : "Open photo:"} </span>
               <Image
                 src={g.type === "video" ? g.poster! : g.src}
                 alt={g.alt}

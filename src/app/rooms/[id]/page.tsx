@@ -93,7 +93,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[id]">) {
             <RoomGallery items={media} name={room.name} />
           </div>
 
-          <div className="mt-16 grid gap-14 lg:grid-cols-[1fr_24rem] lg:gap-20">
+          <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-[1fr_24rem] lg:gap-20">
             <div>
               <Reveal>
                 <p className="eyebrow text-gold-700">Thoughtfully designed for you</p>
@@ -105,9 +105,9 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[id]">) {
 
               <Reveal className="mt-16">
                 <h2 className="display text-3xl text-plum-900 sm:text-4xl">Room amenities</h2>
-                <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3">
+                <ul className="mt-8 grid grid-cols-1 gap-x-4 gap-y-5 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:gap-x-6">
                   {room.amenities.map((a) => (
-                    <li key={a} className="flex items-center gap-3 text-muted">
+                    <li key={a} className="flex min-w-0 items-center gap-3 text-muted">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold-400/50 text-gold-700">
                         <Icon name={amenityIcon[a] ?? "check"} size={18} />
                       </span>

@@ -24,7 +24,7 @@ export function Welcome() {
             title={
               <>
                 Stay, relax &amp;
-                <br />
+                {" "}<br />
                 <em className="font-normal text-plum-600">feel at home.</em>
               </>
             }
@@ -281,7 +281,7 @@ export function LocationCta() {
             title={
               <>
                 A warm welcome
-                <br />
+                {" "}<br />
                 <em className="text-gold-sheen font-normal">awaits.</em>
               </>
             }

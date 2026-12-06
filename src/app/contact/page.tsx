@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Icon } from "@/components/ui/Icon";
@@ -13,7 +12,8 @@ export const metadata: Metadata = {
     "Call or WhatsApp Vasudha Stay Inn on +91 98664 42727, email book@vasudhastayinn.com, or send an enquiry. Front desk open 24/7.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
+  const { enquiry } = await searchParams;
   return (
     <>
       <PageHero
@@ -35,7 +35,7 @@ export default function ContactPage() {
             <p className="eyebrow text-gold-700">A warm welcome awaits</p>
             <h2 className="display mt-5 text-4xl text-plum-900 sm:text-5xl">
               Let&rsquo;s talk about
-              <br />
+              {" "}<br />
               <em className="font-normal text-plum-600">your stay.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg text-muted">
@@ -97,9 +97,7 @@ export default function ContactPage() {
               </h2>
               <p className="mt-3 text-muted">Tell us about your plans and our team will get back to you.</p>
               <div className="mt-8">
-                <Suspense fallback={<div className="h-[34rem]" aria-hidden="true" />}>
-                  <ContactForm />
-                </Suspense>
+                <ContactForm enquiry={typeof enquiry === "string" ? enquiry : null} />
               </div>
             </div>
           </Reveal>

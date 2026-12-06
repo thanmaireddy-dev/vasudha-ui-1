@@ -1,6 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { Field, controlClass, describedBy, type FieldState } from "@/components/forms/Field";
 import { Icon } from "@/components/ui/Icon";
@@ -42,11 +41,8 @@ const labels: Record<Key, string> = {
  * Enquiry form with full validation states (UI only: nothing is sent).
  * Errors appear on blur, update live once shown, and are summarised on submit.
  */
-export function ContactForm() {
-  const params = useSearchParams();
-  const initialTopic = topics.some((t) => t.value === params.get("enquiry"))
-    ? params.get("enquiry")!
-    : "general";
+export function ContactForm({ enquiry = null }: { enquiry?: string | null }) {
+  const initialTopic = enquiry && topics.some((t) => t.value === enquiry) ? enquiry : "general";
 
   const [values, setValues] = useState<Values>({ name: "", phone: "", email: "", topic: initialTopic, message: "" });
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});

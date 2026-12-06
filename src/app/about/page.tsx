@@ -76,7 +76,7 @@ export default function AboutPage() {
               title={
                 <>
                   Stay, relax &amp;
-                  <br />
+                  {" "}<br />
                   <em className="font-normal text-plum-600">feel at home.</em>
                 </>
               }
@@ -158,7 +158,7 @@ export default function AboutPage() {
               title={
                 <>
                   Space to
-                  <br />
+                  {" "}<br />
                   <em className="text-gold-sheen font-normal">simply be.</em>
                 </>
               }

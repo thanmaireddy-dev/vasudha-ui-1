@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
-import { BookingFlow } from "@/components/booking/BookingFlow";
+import { BookingFlow, type BookingQuery } from "@/components/booking/BookingFlow";
 
 export const metadata: Metadata = {
   title: "Book Your Stay",
@@ -8,7 +7,10 @@ export const metadata: Metadata = {
     "Book direct with Vasudha Stay Inn, Jagtial: choose your dates, room and payment option in five simple steps.",
 };
 
-export default function BookingPage() {
+export default async function BookingPage({ searchParams }: PageProps<"/booking">) {
+  const sp = await searchParams;
+  const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : undefined);
+  const query: BookingQuery = { checkin: one(sp.checkin), checkout: one(sp.checkout), guests: one(sp.guests), room: one(sp.room) };
   return (
     <>
       <section className="relative overflow-hidden bg-plum-950 pt-32 pb-24 text-center sm:pt-36">
@@ -24,9 +26,7 @@ export default function BookingPage() {
 
       <section aria-label="Booking steps" className="relative bg-beige-50 pb-24 sm:pb-32">
         <div className="relative z-10 mx-auto -mt-12 max-w-6xl rounded-[2rem] border border-beige-200 bg-beige-50 px-5 py-10 shadow-soft sm:px-10 sm:py-12">
-          <Suspense fallback={<div className="h-[40rem]" aria-hidden="true" />}>
-            <BookingFlow />
-          </Suspense>
+          <BookingFlow query={query} />
         </div>
         <p className="mx-auto mt-8 max-w-xl px-5 text-center text-sm text-muted">
           Your details are shared only with Vasudha Stay Inn. No card details are collected on this site.
