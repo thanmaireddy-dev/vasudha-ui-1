@@ -52,11 +52,11 @@ export function BookingBar({
       onSubmit={submit}
       aria-label="Check availability"
       noValidate
-      className={`grid grid-cols-2 gap-3 rounded-2xl border border-gold-300/50 bg-beige-100/95 p-5 shadow-soft backdrop-blur-md sm:p-6 lg:grid-cols-[auto_1fr_1fr_0.7fr_auto] lg:items-end lg:gap-5 ${className}`}
+      className={`grid grid-cols-2 gap-3 rounded-2xl border border-gold-300/50 bg-beige-100/95 p-5 shadow-soft backdrop-blur-md sm:p-6 lg:grid-cols-[auto_1fr_1fr_8.5rem_auto] lg:items-end lg:gap-5 ${className}`}
     >
       <div className="col-span-2 lg:col-span-1 lg:border-r lg:border-beige-300 lg:pr-6">
-        <p className="display text-2xl text-plum-900 sm:text-3xl">{title}</p>
-        <p className="eyebrow mt-1 text-[0.62rem] text-muted">{subtitle}</p>
+        <p className="display text-2xl whitespace-nowrap text-plum-900 sm:text-3xl">{title}</p>
+        <p className="eyebrow mt-1 text-[0.62rem] text-muted lg:whitespace-nowrap">{subtitle}</p>
       </div>
 
       <div>

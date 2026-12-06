@@ -1,4 +1,5 @@
 import { Journey } from "@/components/home/Journey";
+import { RoomTour } from "@/components/home/RoomTour";
 import {
   Amenities,
   GalleryStrip,
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Journey />
       <Welcome />
+      <RoomTour />
       <RoomsShowcase />
       <Amenities />
       <OffersTeaser />

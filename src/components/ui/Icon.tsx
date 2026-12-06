@@ -25,6 +25,14 @@ const paths = {
   close: "M5 5l14 14M19 5 5 19",
   calendar: "M4 6h16v14H4zM4 10h16M8.5 3.5v4M15.5 3.5v4",
   chat: "M4 5h16v11H9l-5 4V5z",
+  play: "M7 4.5v15l12-7.5-12-7.5z",
+  pause: "M8 5v14M16 5v14",
+  chevronLeft: "M15 5l-7 7 7 7",
+  chevronRight: "M9 5l7 7-7 7",
+  expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  sofa: "M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v6H3zM5 17v2M19 17v2",
+  tv: "M3 5h18v12H3zM8 21h8M12 17v4",
 } as const;
 
 export type IconName = keyof typeof paths;

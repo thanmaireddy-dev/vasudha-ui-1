@@ -34,17 +34,23 @@ Deploy: import the repo in Vercel. It detects Next.js and needs no settings or e
 
 ```
 public/images/            hotel photography (from the current site)
+public/videos/            hotel footage (room tour, exterior) + poster frames
 src/
   app/                    routes: one folder per page
+    rooms/page.tsx        Rooms list (filters, comparison table)
+    rooms/[id]/page.tsx   Room details (static: deluxe, executive, suite)
+    gallery/page.tsx      Gallery (filters, lightbox)
     layout.tsx            fonts, skip link, header, footer
     page.tsx              Home
     not-found.tsx         404
     globals.css           design tokens + motion system
   components/
     layout/               Header, Footer, Logo, PageHero
-    home/                 Journey (cinematic hero), BookingBar, HomeSections
-    ui/                   Button, Icon, Reveal, TiltCard, SectionHeading
-  data/                   site.ts, rooms.ts, amenities.ts (static content)
+    home/                 Journey (cinematic hero), RoomTour, BookingBar, HomeSections
+    rooms/                RoomsExplorer, RoomCompare, RoomGallery, StayCard, HelpChoosing
+    gallery/              GalleryGrid
+    ui/                   Button, Icon, Reveal, TiltCard, SectionHeading, AmbientVideo, Lightbox
+  data/                   site.ts, rooms.ts, amenities.ts, media.ts (static content)
 ```
 
 ## Design tokens
@@ -70,7 +76,14 @@ Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 
 
 | Component | Purpose |
 |---|---|
-| `Journey` | Pinned 520svh scroll scene with four beats: facade → corridor → room picker → suite + booking bar. Hidden panels are `inert` so keyboard focus never lands on invisible controls. |
+| `Journey` | Pinned 520svh scroll scene with four beats: facade → corridor → room picker → suite + booking bar. On phones (portrait, like the footage) the facade and room layers play the hotel's own videos. Hidden panels are `inert` so keyboard focus never lands on invisible controls. |
+| `RoomTour` | The hotel's room walk-through in a gold arch that opens and zooms as it scrolls in; chapter captions follow the video's playback time. |
+| `AmbientVideo` | Silent inline video: loads nothing until on screen, pauses off screen, pause/play button, no autoplay for reduced-motion users, crops the recording's app-icon strip. |
+| `Lightbox` | Native `<dialog>` viewer for photos and videos: focus trap, Esc, arrow keys, swipe, focus returns to the tile. |
+| `RoomsExplorer` | Room type + guest filters with a live result count and a helpful empty state. |
+| `RoomCompare` | Accessible comparison table (scrolls sideways on phones). |
+| `StayCard` | Sticky reservation card on room pages: dates, guests, live nights × rate estimate, hands off to `/booking`. |
+| `GalleryGrid` | Filterable masonry of photos and videos. |
 | `BookingBar` | Ivory check-availability form; validates dates and passes `checkin`, `checkout`, `guests`, `room` to `/booking`. |
 | `Header` | Transparent over the hero, frosted plum on scroll; mobile menu dialog with focus trap and Esc. |
 | `Footer` | Contact (phone, WhatsApp, email), address, site links. |
@@ -94,9 +107,20 @@ Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 
 | Phase | Scope | Status |
 |---|---|---|
 | **1. Foundation & cinematic Home** | Design system, fonts, layout shell, scroll-zoom journey, home sections, booking bar, 404, README | ✅ Done |
-| **2. Real footage + Rooms & Gallery** | Swap stills for the hotel's zoom videos (scroll-scrubbed, poster frames, lazy loaded); Rooms list with filters; Room details (photo viewer, amenities, booking card); Gallery (filters, lightbox, keyboard) | Waiting on videos |
+| **2. Real footage + Rooms & Gallery** | Hotel footage on Home (room tour section, mobile journey), Rooms list with filters and comparison, Room details (photo mosaic, lightbox, amenities, video tour, booking card), Gallery (filters, photos + videos, lightbox) | ✅ Done |
 | **3. Content & booking screens** | About, Offers, Location (map + landmarks), Contact (validated form, phone, WhatsApp, email), Policies & FAQ, five-step Booking flow with mock confirmation | Planned |
 | **4. Polish & hand-off** | Accessibility and responsive audit, performance (Lighthouse), before/after screenshots of every page, Lighthouse report screenshots, final README, Vercel deploy | Planned |
+
+## Video assets
+
+Source: a 24 s portrait recording (450×798) supplied by the client. It was trimmed and re-encoded silently with Windows' built-in media encoder:
+
+| File | Source range | Size | Use |
+|---|---|---|---|
+| `room-tour.mp4` | 0.0–18.4 s | 3.8 MB | Home room tour, mobile journey, room pages, gallery |
+| `exterior-day.mp4` | 18.55–20.6 s | 0.7 MB | Mobile journey opening, gallery |
+
+The promotional poster (21 s, different phone numbers) and the puja clip (22–24 s) were left out. To drop in higher-quality originals later, replace the files at the same paths and regenerate the `*-poster.jpg` frames.
 
 ## Content source
 

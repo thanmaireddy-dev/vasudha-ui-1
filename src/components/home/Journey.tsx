@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { rooms, formatPrice } from "@/data/rooms";
 import { site } from "@/data/site";
+import { videos } from "@/data/media";
+import { AmbientVideo } from "@/components/ui/AmbientVideo";
 import { Icon } from "@/components/ui/Icon";
 import { BookingBar } from "./BookingBar";
 
@@ -28,7 +30,8 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3);
  */
 export function Journey() {
   const ref = useRef<HTMLDivElement>(null);
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(1);
+  const [roomOn, setRoomOn] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -58,6 +61,7 @@ export function Journey() {
       for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v.toFixed(4));
 
       setStage(p < 0.1 ? 1 : p < 0.44 ? 2 : p < 0.66 ? 3 : p >= 0.84 ? 4 : 0);
+      setRoomOn(p > 0.6);
     };
 
     const onScroll = () => {
@@ -91,7 +95,23 @@ export function Journey() {
           />
         </div>
         <div className="j-layer j-room">
-          <Image src="/images/suite-room.webp" alt="" fill sizes="100vw" className="object-cover" />
+          <Image
+            src="/images/suite-room.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover max-md:hidden"
+          />
+          {/* Phones are portrait like the footage, so they get the real room tour */}
+          <div className="md:hidden">
+            <AmbientVideo
+              src={videos.roomTour.src}
+              poster={videos.roomTour.poster}
+              label={videos.roomTour.label}
+              active={roomOn}
+              controlsClassName="top-24 right-4"
+            />
+          </div>
         </div>
         <div className="j-layer j-facade">
           <Image
@@ -101,8 +121,18 @@ export function Journey() {
             priority
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover object-[70%_50%]"
+            className="object-cover object-[70%_50%] max-md:hidden"
           />
+          <div className="md:hidden">
+            <AmbientVideo
+              src={videos.exterior.src}
+              poster={videos.exterior.poster}
+              label={videos.exterior.label}
+              active={stage === 1}
+              loop={false}
+              controls={false}
+            />
+          </div>
         </div>
         <div
           aria-hidden="true"
@@ -195,7 +225,7 @@ export function Journey() {
         {/* 4 — Book the suite */}
         <div className="j-panel j-p4 items-end" inert={stage !== 4}>
           <div className="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-8 sm:pb-14">
-            <BookingBar title="Suite Room" subtitle="Your private retreat" room="suite" />
+            <BookingBar title="Your stay" subtitle="Your private retreat in Jagtial" />
           </div>
         </div>
       </div>
