@@ -128,7 +128,7 @@ export function StayCard({ room }: { room: Room }) {
         href={`/booking?${q}`}
         aria-disabled={invalid}
         onClick={(e) => invalid && e.preventDefault()}
-        className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left py-4 text-[0.78rem] font-medium tracking-[0.2em] text-plum-950 uppercase shadow-[0_10px_30px_-12px_rgb(207_169_98/0.8)] transition-all duration-500 hover:bg-right aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+        className="group mt-6 flex w-full items-center justify-center gap-3 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left py-4 font-accent text-plum-950 uppercase shadow-[0_10px_30px_-12px_rgb(207_169_98/0.8)] transition-all duration-500 hover:bg-right aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
       >
         Reserve this room
         <Icon name="arrow" size={16} className="transition-transform duration-500 group-hover:translate-x-1" />

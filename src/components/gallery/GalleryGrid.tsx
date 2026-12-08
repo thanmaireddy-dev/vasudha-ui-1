@@ -28,7 +28,7 @@ export function GalleryGrid() {
               type="button"
               aria-pressed={cat === c}
               onClick={() => setCat(c)}
-              className="rounded-full border border-plum-900/15 px-5 py-2.5 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all duration-500 ease-luxe hover:border-plum-900/50 aria-pressed:border-plum-900 aria-pressed:bg-plum-900 aria-pressed:text-beige-50"
+              className="rounded-full border border-plum-900/15 px-5 py-2.5 font-accent text-plum-900 uppercase transition-all duration-500 ease-luxe hover:border-plum-900/50 aria-pressed:border-plum-900 aria-pressed:bg-plum-900 aria-pressed:text-beige-50"
             >
               {c}
             </button>

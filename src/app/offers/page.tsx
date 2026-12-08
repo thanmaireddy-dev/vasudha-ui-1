@@ -60,7 +60,7 @@ export default function OffersPage() {
                     <h2 id={`offer-${o.id}`} className="display mt-4 text-5xl text-plum-900 sm:text-6xl">
                       {o.title}
                     </h2>
-                    <p className="mt-3 text-xs tracking-[0.2em] text-gold-700 uppercase">{o.eyebrow}</p>
+                    <p className="mt-3 font-accent text-gold-700 uppercase">{o.eyebrow}</p>
                     <p className="mt-6 text-lg leading-relaxed text-muted">{o.text}</p>
                     <ul className="mt-8 space-y-3">
                       {o.perks.map((p) => (
@@ -74,7 +74,7 @@ export default function OffersPage() {
                     </ul>
                     <Link
                       href={o.href}
-                      className="group mt-10 inline-flex items-center gap-3 rounded-full bg-plum-900 px-7 py-3.5 text-[0.76rem] font-medium tracking-[0.2em] text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700"
+                      className="group mt-10 inline-flex items-center gap-3 rounded-full bg-plum-900 px-7 py-3.5 font-accent text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700"
                     >
                       {o.cta}
                       <Icon name="arrow" size={15} className="transition-transform duration-500 group-hover:translate-x-1" />

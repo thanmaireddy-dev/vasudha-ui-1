@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import localFont from "next/font/local";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -10,6 +11,24 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
+});
+
+/** Main headings: Egista (high-contrast display serif). */
+const egista = localFont({
+  src: "./fonts/Egista.woff",
+  variable: "--font-egista",
+  weight: "400",
+  display: "swap",
+  fallback: ["Cormorant Garamond", "Georgia", "serif"],
+});
+
+/** Subheadings, buttons and navigation: French (hairline all-caps). */
+const french = localFont({
+  src: "./fonts/French-FreeDemo.woff",
+  variable: "--font-french",
+  weight: "400",
+  display: "swap",
+  fallback: ["Jost", "system-ui", "sans-serif"],
 });
 
 const jost = Jost({
@@ -34,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${jost.variable} antialiased`}>
+    <html lang="en-IN" className={`${egista.variable} ${french.variable} ${cormorant.variable} ${jost.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <a
           href="#main"

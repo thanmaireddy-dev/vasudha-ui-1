@@ -155,11 +155,11 @@ export function Journey() {
               <a
                 href="#welcome"
                 inert={stage !== 1}
-                className="group inline-flex items-center gap-3 rounded-full border border-beige-50/60 px-7 py-3.5 text-[0.76rem] tracking-[0.24em] text-beige-50 uppercase backdrop-blur-sm transition-all duration-500 hover:border-gold-300 hover:bg-beige-50/10 hover:text-gold-200"
+                className="group inline-flex items-center gap-3 rounded-full border border-beige-50/60 px-7 py-3.5 font-accent text-beige-50 uppercase backdrop-blur-sm transition-all duration-500 hover:border-gold-300 hover:bg-beige-50/10 hover:text-gold-200"
               >
                 Step inside
               </a>
-              <span className="scroll-cue flex items-center gap-2 text-xs tracking-[0.26em] text-beige-100/70 uppercase" aria-hidden="true">
+              <span className="scroll-cue flex items-center gap-2 font-accent text-beige-100/70 uppercase" aria-hidden="true">
                 <Icon name="arrowDown" size={16} /> Scroll to enter
               </span>
             </div>

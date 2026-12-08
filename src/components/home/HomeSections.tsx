@@ -109,7 +109,7 @@ export function RoomsShowcase() {
                       sizes="(min-width:768px) 33vw, 100vw"
                       className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-110"
                     />
-                    <span className="absolute top-4 left-4 rounded-full bg-plum-950/70 px-3 py-1.5 text-[0.65rem] tracking-[0.2em] text-gold-200 uppercase backdrop-blur">
+                    <span className="absolute top-4 left-4 rounded-full bg-plum-950/70 px-3 py-1.5 font-accent text-gold-200 uppercase backdrop-blur">
                       {r.eyebrow}
                     </span>
                   </div>
@@ -202,11 +202,11 @@ export function OffersTeaser() {
               <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-rose-200 bg-linear-to-br from-rose-100 via-beige-50 to-beige-100 p-8 transition-all duration-500 hover:border-gold-400 hover:shadow-soft">
                 <span className="eyebrow text-rose-500">{o.tag}</span>
                 <h3 className="display mt-4 text-3xl text-plum-900">{o.title}</h3>
-                <p className="mt-2 text-xs tracking-[0.18em] text-gold-700 uppercase">{o.eyebrow}</p>
+                <p className="mt-2 font-accent text-gold-700 uppercase">{o.eyebrow}</p>
                 <p className="mt-5 flex-1 text-muted">{o.text}</p>
                 <Link
                   href={o.href}
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-medium tracking-[0.16em] text-plum-900 uppercase after:absolute after:inset-0 hover:text-plum-600"
+                  className="mt-8 inline-flex items-center gap-2 font-accent text-plum-900 uppercase after:absolute after:inset-0 hover:text-plum-600"
                 >
                   {o.cta}
                   <Icon name="arrow" size={15} className="transition-transform duration-500 group-hover:translate-x-1" />

@@ -90,7 +90,7 @@ export function AreaMap() {
               <button
                 type="button"
                 onClick={() => setLive(true)}
-                className="inline-flex items-center gap-2 rounded-full bg-plum-900 px-5 py-3 text-[0.72rem] font-medium tracking-[0.18em] text-beige-50 uppercase shadow-soft transition-colors hover:bg-plum-700"
+                className="inline-flex items-center gap-2 rounded-full bg-plum-900 px-5 py-3 font-accent text-beige-50 uppercase shadow-soft transition-colors hover:bg-plum-700"
               >
                 <Icon name="pin" size={16} className="text-gold-300" /> Load interactive map
               </button>

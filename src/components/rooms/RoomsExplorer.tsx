@@ -34,7 +34,7 @@ export function RoomsExplorer() {
               type="button"
               aria-pressed={filter === f.id}
               onClick={() => setFilter(f.id)}
-              className="rounded-full border border-plum-900/15 px-5 py-2.5 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all duration-500 ease-luxe hover:border-plum-900/50 aria-pressed:border-plum-900 aria-pressed:bg-plum-900 aria-pressed:text-beige-50"
+              className="rounded-full border border-plum-900/15 px-5 py-2.5 font-accent text-plum-900 uppercase transition-all duration-500 ease-luxe hover:border-plum-900/50 aria-pressed:border-plum-900 aria-pressed:bg-plum-900 aria-pressed:text-beige-50"
             >
               {f.label}
             </button>
@@ -145,7 +145,7 @@ function RoomRow({ room: r, flip }: { room: Room; flip: boolean }) {
           <div className="flex flex-wrap gap-3">
             <Link
               href={`/rooms/${r.id}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-plum-900 px-6 py-3 text-[0.74rem] font-medium tracking-[0.18em] text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700"
+              className="group inline-flex items-center gap-2 rounded-full bg-plum-900 px-6 py-3 font-accent text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700"
             >
               View room
               <span className="sr-only">: {r.name}</span>
@@ -153,7 +153,7 @@ function RoomRow({ room: r, flip }: { room: Room; flip: boolean }) {
             </Link>
             <Link
               href={`/booking?room=${r.id}`}
-              className="inline-flex items-center rounded-full border border-plum-900/25 px-6 py-3 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all duration-500 hover:border-gold-500 hover:bg-gold-300"
+              className="inline-flex items-center rounded-full border border-plum-900/25 px-6 py-3 font-accent text-plum-900 uppercase transition-all duration-500 hover:border-gold-500 hover:bg-gold-300"
             >
               Book<span className="sr-only"> the {r.name}</span>
             </Link>

@@ -40,7 +40,7 @@ export function RoomGallery({ items, name }: { items: LightboxItem[]; name: stri
         <button
           type="button"
           onClick={() => setOpen(0)}
-          className="inline-flex items-center gap-2 rounded-full border border-plum-900/20 bg-beige-50 px-5 py-2.5 text-[0.72rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all duration-500 hover:border-gold-500 hover:bg-gold-300"
+          className="inline-flex items-center gap-2 rounded-full border border-plum-900/20 bg-beige-50 px-5 py-2.5 font-accent text-plum-900 uppercase transition-all duration-500 hover:border-gold-500 hover:bg-gold-300"
         >
           <Icon name="expand" size={16} />
           View all {items.length} photos &amp; video

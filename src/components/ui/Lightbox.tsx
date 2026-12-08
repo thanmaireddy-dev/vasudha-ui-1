@@ -72,7 +72,7 @@ export function Lightbox({ items, index, onChange, onClose }: Props) {
       {item && (
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between px-5 py-4 sm:px-8">
-            <p className="text-sm tracking-[0.2em] text-beige-200/70 uppercase" aria-live="polite">
+            <p className="font-accent text-beige-200/70 uppercase" aria-live="polite">
               {index! + 1} / {items.length}
               <span className="sr-only">: {item.caption}</span>
             </p>

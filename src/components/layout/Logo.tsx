@@ -41,7 +41,7 @@ export function Logo({ tone = "light" }: { tone?: "light" | "dark" }) {
           Vasudha
         </span>{" "}
         <span
-          className={`mt-1 text-[0.58rem] tracking-[0.42em] uppercase ${onDark ? "text-gold-300" : "text-gold-700"}`}
+          className={`mt-1 [font-family:var(--font-accent)] text-[0.8rem] leading-none tracking-[0.28em] uppercase ${onDark ? "text-gold-300" : "text-gold-700"}`}
         >
           Stay Inn · Jagtial
         </span>

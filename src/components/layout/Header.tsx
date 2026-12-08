@@ -84,7 +84,7 @@ export function Header() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative py-2 text-[0.74rem] font-medium tracking-[0.22em] uppercase transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold-300 after:transition-transform after:duration-500 after:ease-luxe hover:text-gold-200 ${
+                    className={`relative py-2 font-accent uppercase transition-colors duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-gold-300 after:transition-transform after:duration-500 after:ease-luxe hover:text-gold-200 ${
                       active
                         ? "text-gold-200 after:scale-x-100"
                         : "text-beige-100/90 after:scale-x-0 hover:after:scale-x-100"
@@ -108,7 +108,7 @@ export function Header() {
           </a>
           <Link
             href="/booking"
-            className="hidden rounded-full border border-gold-300/70 px-5 py-2.5 text-[0.72rem] font-medium tracking-[0.22em] text-gold-200 uppercase transition-all duration-500 ease-luxe hover:bg-gold-300 hover:text-plum-950 sm:inline-flex"
+            className="hidden rounded-full border border-gold-300/70 px-5 py-2.5 font-accent text-gold-200 uppercase transition-all duration-500 ease-luxe hover:bg-gold-300 hover:text-plum-950 sm:inline-flex"
           >
             Reserve
           </Link>
@@ -158,7 +158,7 @@ export function Header() {
         <div className="mt-10 flex flex-col gap-4">
           <Link
             href="/booking"
-            className="rounded-full bg-gold-300 py-4 text-center text-sm font-medium tracking-[0.2em] text-plum-950 uppercase"
+            className="rounded-full bg-gold-300 py-4 text-center font-accent text-plum-950 uppercase"
           >
             Book your stay
           </Link>

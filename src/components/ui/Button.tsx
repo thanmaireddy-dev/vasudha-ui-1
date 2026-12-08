@@ -3,7 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 
 const base =
-  "group/btn inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full px-7 py-3.5 text-[0.78rem] font-medium uppercase tracking-[0.2em] transition-all duration-500 ease-luxe";
+  "group/btn inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full px-7 py-3.5 font-accent transition-all duration-500 ease-luxe";
 
 const variants = {
   gold: "bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left text-plum-950 shadow-[0_10px_30px_-12px_rgb(207_169_98/0.8)] hover:bg-right hover:shadow-[0_14px_36px_-10px_rgb(207_169_98/0.9)]",

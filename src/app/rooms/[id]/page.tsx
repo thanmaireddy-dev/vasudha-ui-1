@@ -134,7 +134,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[id]">) {
                       A short walk through our rooms: the beds, the lighting, the little corners that
                       make a stay feel easy.
                     </p>
-                    <Link href="/gallery" className="mt-6 inline-flex items-center gap-2 text-sm tracking-[0.16em] text-gold-200 uppercase hover:text-gold-300">
+                    <Link href="/gallery" className="mt-6 inline-flex items-center gap-2 font-accent text-gold-200 uppercase hover:text-gold-300">
                       See the full gallery <Icon name="arrow" size={15} />
                     </Link>
                   </div>
@@ -178,7 +178,7 @@ export default async function RoomPage({ params }: PageProps<"/rooms/[id]">) {
               <p className="eyebrow text-gold-700">Another way to stay</p>
               <h2 id="other-h" className="display mt-4 text-4xl text-plum-900 sm:text-5xl">Explore our other rooms.</h2>
             </div>
-            <Link href="/rooms" className="inline-flex items-center gap-2 text-sm tracking-[0.16em] text-plum-900 uppercase hover:text-plum-600">
+            <Link href="/rooms" className="inline-flex items-center gap-2 font-accent text-plum-900 uppercase hover:text-plum-600">
               All rooms &amp; suites <Icon name="arrow" size={15} />
             </Link>
           </div>

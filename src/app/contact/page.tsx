@@ -49,10 +49,10 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                   {site.phone.display}
                 </a>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  <a href={site.phone.href} className="inline-flex items-center gap-1.5 rounded-full bg-plum-900 px-4 py-2 text-xs tracking-[0.14em] text-beige-50 uppercase hover:bg-plum-700">
+                  <a href={site.phone.href} className="inline-flex items-center gap-1.5 rounded-full bg-plum-900 px-4 py-2 font-accent text-beige-50 uppercase hover:bg-plum-700">
                     <Icon name="phone" size={14} /> Call now
                   </a>
-                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-plum-900/25 px-4 py-2 text-xs tracking-[0.14em] text-plum-900 uppercase hover:border-gold-500 hover:bg-gold-300">
+                  <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-plum-900/25 px-4 py-2 font-accent text-plum-900 uppercase hover:border-gold-500 hover:bg-gold-300">
                     <Icon name="chat" size={14} /> Open WhatsApp
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>

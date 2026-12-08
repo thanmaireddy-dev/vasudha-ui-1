@@ -41,7 +41,7 @@ Every later `git push` to `main` redeploys automatically. To use the hotel's own
 |---|---|
 | Framework | Next.js 16 (App Router; pages prerendered, Booking and Contact server-rendered to read their query) · React 19 · TypeScript |
 | Styling | Tailwind CSS v4, tokens defined in `src/app/globals.css` (`@theme`) |
-| Fonts | Cormorant Garamond (display) + Jost (text) via `next/font` (self-hosted, no layout shift) |
+| Fonts | **Egista** (headings) + **French** (subheadings, buttons, navigation) via `next/font/local`; Jost (body) and Cormorant Garamond (fallback glyphs) via `next/font/google`. All self-hosted, no layout shift |
 | Images | `next/image`: AVIF/WebP, responsive `sizes`, lazy below the fold |
 | Motion | Scroll progress → CSS custom properties, transform/opacity only (GPU), `prefers-reduced-motion` respected |
 
@@ -100,7 +100,18 @@ src/
 | `ink` / `muted` | `#24131f` / `#66545f` | Body text |
 | `ease-luxe` | `cubic-bezier(.22,1,.36,1)` | All transitions |
 
-Type scale: `display` (Cormorant 500, tight leading) for H1/H2, `eyebrow` (Jost 500, 0.28em tracking, uppercase) for labels, Jost 400 body at 1.65 line-height.
+Type scale:
+
+| Role | Font | Where |
+|---|---|---|
+| `display` / `font-display` | Egista 400 (ligatures off for legibility; emphasis shown in gold or plum, not italic) | H1/H2 headings, room names, prices |
+| `eyebrow` | French 1.05rem, 0.14em tracking, uppercase | Subheadings and small labels |
+| `font-accent` | French 1.02rem, 0.12em tracking, uppercase | Buttons, navigation, filter chips, text links |
+| body | Jost 400, 1.65 line-height | Paragraphs, form fields |
+
+French has letters only: numbers and punctuation in French text fall back to Jost glyph by glyph. Egista lacks `₹ – · →`, which come from Cormorant Garamond. Font files are in `src/app/fonts/`.
+
+> **Font licence:** `French-FreeDemo` is a 1001fonts *free for personal use* demo (see `src/app/fonts/French-FreeDemo-EULA.txt`). A commercial licence from the author is needed before this site goes live for the hotel. Confirm Egista's licence with its designer (Biham Santoso) too.
 
 ## Components
 

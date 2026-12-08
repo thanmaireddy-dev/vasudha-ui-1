@@ -49,14 +49,14 @@ export default function LocationPage() {
                 href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left px-6 py-3.5 text-[0.74rem] font-medium tracking-[0.18em] text-plum-950 uppercase transition-all duration-500 hover:bg-right"
+                className="group inline-flex items-center gap-2 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left px-6 py-3.5 font-accent text-plum-950 uppercase transition-all duration-500 hover:bg-right"
               >
                 <Icon name="pin" size={16} /> Get directions
                 <span className="sr-only">(opens Google Maps in a new tab)</span>
               </a>
               <a
                 href={site.phone.href}
-                className="inline-flex items-center gap-2 rounded-full border border-plum-900/25 px-6 py-3.5 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all hover:border-gold-500 hover:bg-gold-300"
+                className="inline-flex items-center gap-2 rounded-full border border-plum-900/25 px-6 py-3.5 font-accent text-plum-900 uppercase transition-all hover:border-gold-500 hover:bg-gold-300"
               >
                 <Icon name="phone" size={16} /> {site.phone.intl}
               </a>

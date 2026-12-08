@@ -146,7 +146,7 @@ export function RoomTour() {
               className="pointer-events-none absolute inset-0 bg-linear-to-t from-plum-950/50 via-transparent to-plum-950/10"
             />
           </div>
-          <p className="mt-5 text-center text-xs tracking-[0.26em] text-beige-200/60 uppercase">
+          <p className="mt-5 text-center font-accent text-beige-200/60 uppercase">
             Vasudha Stay Inn · Jagtial
           </p>
         </div>

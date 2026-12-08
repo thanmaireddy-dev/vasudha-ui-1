@@ -498,7 +498,7 @@ function Stepper({ step, onJump }: { step: number; onJump: (i: number) => void }
               >
                 {done ? <Icon name="check" size={16} /> : `0${i + 1}`}
               </span>
-              <span className={`mt-3 hidden text-center text-xs tracking-[0.12em] uppercase sm:block ${current ? "text-plum-900" : "text-muted"}`}>
+              <span className={`mt-3 hidden text-center font-accent uppercase sm:block ${current ? "text-plum-900" : "text-muted"}`}>
                 {label}
               </span>
               <span className="sr-only">
@@ -562,7 +562,7 @@ function Actions({ onBack, primary, busy, className = "" }: { onBack?: () => voi
   return (
     <div className={`mt-10 flex flex-col-reverse gap-3 border-t border-beige-200 pt-8 sm:flex-row sm:items-center sm:justify-between ${className}`}>
       {onBack ? (
-        <button type="button" onClick={onBack} className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-colors hover:bg-beige-200/60">
+        <button type="button" onClick={onBack} className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 font-accent text-plum-900 uppercase transition-colors hover:bg-beige-200/60">
           <Icon name="chevronLeft" size={16} /> Back
         </button>
       ) : (
@@ -571,7 +571,7 @@ function Actions({ onBack, primary, busy, className = "" }: { onBack?: () => voi
       <button
         type="submit"
         disabled={busy}
-        className="group inline-flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left px-8 py-4 text-[0.78rem] font-medium tracking-[0.2em] text-plum-950 uppercase shadow-[0_10px_30px_-12px_rgb(207_169_98/0.8)] transition-all duration-500 hover:bg-right disabled:cursor-wait"
+        className="group inline-flex items-center justify-center gap-3 rounded-full bg-linear-to-r from-gold-300 via-gold-400 to-gold-300 bg-[length:200%_100%] bg-left px-8 py-4 font-accent text-plum-950 uppercase shadow-[0_10px_30px_-12px_rgb(207_169_98/0.8)] transition-all duration-500 hover:bg-right disabled:cursor-wait"
       >
         {busy && <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-plum-900 border-t-transparent" />}
         {primary}

@@ -86,7 +86,7 @@ export function Footer() {
             </address>
             <Link
               href="/location"
-              className="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.18em] text-gold-200 uppercase transition-colors hover:text-gold-300"
+              className="mt-5 inline-flex items-center gap-2 font-accent text-gold-200 uppercase transition-colors hover:text-gold-300"
             >
               Location & arrival <Icon name="arrow" size={15} />
             </Link>

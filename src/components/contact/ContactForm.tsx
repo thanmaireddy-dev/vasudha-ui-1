@@ -107,7 +107,7 @@ export function ContactForm({ enquiry = null }: { enquiry?: string | null }) {
         <button
           type="button"
           onClick={reset}
-          className="mt-8 rounded-full border border-plum-900/25 px-6 py-3 text-[0.74rem] font-medium tracking-[0.18em] text-plum-900 uppercase transition-all hover:border-gold-500 hover:bg-gold-300"
+          className="mt-8 rounded-full border border-plum-900/25 px-6 py-3 font-accent text-plum-900 uppercase transition-all hover:border-gold-500 hover:bg-gold-300"
         >
           Send another enquiry
         </button>
@@ -232,7 +232,7 @@ export function ContactForm({ enquiry = null }: { enquiry?: string | null }) {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="group inline-flex items-center justify-center gap-3 rounded-full bg-plum-900 px-8 py-4 text-[0.78rem] font-medium tracking-[0.2em] text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700 disabled:cursor-wait disabled:opacity-80"
+          className="group inline-flex items-center justify-center gap-3 rounded-full bg-plum-900 px-8 py-4 font-accent text-beige-50 uppercase transition-colors duration-500 hover:bg-plum-700 disabled:cursor-wait disabled:opacity-80"
         >
           {status === "sending" ? (
             <>

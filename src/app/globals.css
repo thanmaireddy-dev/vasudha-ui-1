@@ -39,7 +39,11 @@
 }
 
 @theme inline {
-  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  /* Egista for headings; Cormorant fills the few glyphs Egista lacks (₹ – · →). */
+  --font-display: var(--font-egista), var(--font-cormorant), Georgia, serif;
+  /* French for subheadings, buttons and navigation; it has letters only, so
+     numbers and punctuation fall back to Jost glyph by glyph. */
+  --font-accent: var(--font-french), var(--font-jost), system-ui, sans-serif;
   --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
 }
 
@@ -71,20 +75,52 @@ body {
   border-radius: 2px;
 }
 
+/* Headings and panels that receive focus from script (step changes, error
+   summaries) are not controls: no ring, screen readers still announce them. */
+h1[tabindex="-1"]:focus-visible,
+h2[tabindex="-1"]:focus-visible,
+h3[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 /* Editorial type helpers */
+/* French is a hairline display face: it is set larger than a usual label so the
+   strokes stay legible, with less tracking because the letters are condensed. */
 .eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.28em;
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+/* Egista has a single upright weight: no faux bold or faux italic. Emphasis in a
+   heading is shown with colour (gold sheen / plum), not slant. */
+.display,
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+  /* Egista's ligatures (rr, st, rt, ct…) make words like "arriving" hard to read. */
+  font-variant-ligatures: no-common-ligatures;
+}
 .display {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+.display em,
+.font-display em {
+  font-style: normal;
+}
+
+@utility font-accent {
+  font-family: var(--font-accent);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .gold-rule {
