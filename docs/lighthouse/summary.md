@@ -8,7 +8,7 @@ Lighthouse 13.7.0, production build served locally (http://localhost:3201). Mobi
 | about | `/about` | mobile | 85 | 100 | 100 | 100 |
 | rooms | `/rooms` | mobile | 85 | 100 | 100 | 100 |
 | room-details | `/rooms/suite` | mobile | 83 | 100 | 100 | 100 |
-| gallery | `/gallery` | mobile | 93 | 100 | 100 | 100 |
+| sneak-peek | `/sneak-peek` | mobile | 100 | 100 | 100 | 100 |
 | offers | `/offers` | mobile | 96 | 100 | 100 | 100 |
 | location | `/location` | mobile | 83 | 100 | 100 | 100 |
 | contact | `/contact` | mobile | 92 | 100 | 100 | 100 |
@@ -18,7 +18,7 @@ Lighthouse 13.7.0, production build served locally (http://localhost:3201). Mobi
 | about | `/about` | desktop | 100 | 100 | 100 | 100 |
 | rooms | `/rooms` | desktop | 100 | 100 | 100 | 100 |
 | room-details | `/rooms/suite` | desktop | 100 | 100 | 100 | 100 |
-| gallery | `/gallery` | desktop | 100 | 100 | 100 | 100 |
+| sneak-peek | `/sneak-peek` | desktop | 100 | 100 | 100 | 100 |
 | offers | `/offers` | desktop | 100 | 100 | 100 | 100 |
 | location | `/location` | desktop | 100 | 100 | 100 | 100 |
 | contact | `/contact` | desktop | 100 | 100 | 100 | 100 |

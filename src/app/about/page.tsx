@@ -168,8 +168,8 @@ export default function AboutPage() {
               <ButtonLink href="/location" arrow>
                 Plan your arrival
               </ButtonLink>
-              <ButtonLink href="/gallery" variant="outlineLight">
-                See the gallery
+              <ButtonLink href="/sneak-peek" variant="outlineLight">
+                Take a sneak peek
               </ButtonLink>
             </div>
           </Reveal>

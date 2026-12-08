@@ -31,7 +31,7 @@ export const site = {
 
 export const navLinks = [
   { href: "/rooms", label: "Rooms" },
-  { href: "/gallery", label: "Gallery" },
+  { href: "/sneak-peek", label: "Sneak Peek" },
   { href: "/offers", label: "Offers" },
   { href: "/about", label: "About" },
   { href: "/location", label: "Location" },
@@ -41,7 +41,7 @@ export const navLinks = [
 export const footerLinks = [
   { href: "/", label: "Home" },
   { href: "/rooms", label: "Our Rooms" },
-  { href: "/gallery", label: "Photo Gallery" },
+  { href: "/sneak-peek", label: "Sneak Peek" },
   { href: "/about", label: "About Us" },
   { href: "/offers", label: "Offers & Stays" },
   { href: "/policies", label: "Policies & FAQ" },

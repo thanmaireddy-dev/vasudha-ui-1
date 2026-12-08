@@ -57,7 +57,7 @@ src/
   app/                    routes: one folder per page
     rooms/page.tsx        Rooms list (filters, comparison table)
     rooms/[id]/page.tsx   Room details (static: deluxe, executive, suite)
-    gallery/page.tsx      Gallery (filters, lightbox)
+    sneak-peek/page.tsx   Sneak Peek (arch portal + six hotel spaces; /gallery redirects here)
     about/page.tsx        About (story, highlights, arrival)
     offers/page.tsx       Offers (weekend, extended, group stays)
     location/page.tsx     Location (area map, landmarks, directions)
@@ -72,14 +72,14 @@ src/
     layout/               Header, Footer, Logo, PageHero
     home/                 Journey (cinematic hero), RoomTour, BookingBar, HomeSections
     rooms/                RoomsExplorer, RoomCompare, RoomGallery, StayCard, HelpChoosing
-    gallery/              GalleryGrid
+    sneak-peek/           SneakPeek, Portal, ArchFrame, Hotspot, CinemaVideo, InstagramMoments
     forms/                Field (label, hint, error/valid states)
     location/             AreaMap
     contact/              ContactForm
     policies/             PolicyTabs
     booking/              BookingFlow
     ui/                   Button, Icon, Reveal, TiltCard, SectionHeading, AmbientVideo, Lightbox
-  data/                   site.ts, rooms.ts, amenities.ts, media.ts, policies.ts (static content)
+  data/                   site.ts, rooms.ts, amenities.ts, media.ts, sneakPeek.ts, policies.ts (static content)
   lib/validation.ts       field validators + date helpers (UTC-safe)
 ```
 
@@ -124,7 +124,12 @@ French has letters only: numbers and punctuation in French text fall back to Jos
 | `RoomsExplorer` | Room type + guest filters with a live result count and a helpful empty state. |
 | `RoomCompare` | Accessible comparison table (scrolls sideways on phones). |
 | `StayCard` | Sticky reservation card on room pages: dates, guests, live nights × rate estimate, hands off to `/booking`. |
-| `GalleryGrid` | Filterable masonry of photos and videos. |
+| `SneakPeek` | The Sneak Peek experience: portal, sticky wayfinder (I–VI, current space highlighted), six spaces with parallax depth, shared lightbox. |
+| `Portal` | Indian-inspired ogee arch (pilasters, keystone, jali, golden inner glow) around the real facade. Scrolling, or "View rooms and rates", pushes the camera through the arch into the Grand Entrance; focus moves to its heading. |
+| `ArchFrame` | Clips any media to an arch (round, segment, ogee, cusped) with SVG `clipPath`, gold outline, glow and an arch-shaped focus ring; optionally a full-size open button. |
+| `Hotspot` | Disclosure buttons on photos (king bed, cove lighting, work desk…); Esc and outside-click close. |
+| `CinemaVideo` | The room walk-through as a screening: poster, large play button, play/pause, seek, restart. Loads nothing until played; always muted. |
+| `InstagramMoments` | Three public @vasudhastayinn posts; official Instagram embeds load only after "Show the posts here". |
 | `BookingFlow` | Five steps (dates & guests, room, guest details, payment option, confirmation). Seeded from the query string, so the booking bar and room pages land on the right step. Validates dates, room capacity and guest details; focus moves to each step heading and to the first error; mock reference `VSI-XXXXXX` with print and WhatsApp. |
 | `ContactForm` | Enquiry form with idle / error / valid states, errors on blur, a focusable error summary on submit, a character counter, the topic preset from `?enquiry=`, and a demo success panel. Nothing is sent. |
 | `Field` | Shared form field: label, required mark, hint, error message wired with `aria-invalid` / `aria-describedby`, gold check when valid. |
@@ -139,6 +144,15 @@ French has letters only: numbers and punctuation in French text fall back to Jos
 | `TiltCard` | Subtle 3D pointer tilt (mouse only). |
 | `SectionHeading` | Eyebrow + H2 + lead, light/dark tones. |
 | `Icon` | Inline line-icon set (decorative, `aria-hidden`). |
+
+## Sneak Peek (`/sneak-peek`)
+
+Replaces the gallery (old `/gallery` links redirect permanently). Visitors step through an arch into six spaces: **I The Grand Entrance, II The Guest Rooms, III The Executive Rooms, IV The Common Areas, V The Amenities, VI The Hotel Experience**.
+
+- **2.5D, not 3D.** Only flat photographs and short footage exist, so depth comes from layered arch frames, scroll parallax, a pointer tilt (mouse only) and a scroll-driven "walk" into the corridor. No 3D engine or animation library: scroll progress goes into CSS variables and only `transform`/`opacity` animate.
+- **Media used:** all 10 hotel photographs already on the site (facade, deluxe ×2, suite ×2, executive ×2, corridor, vanity, shower), the hotel's own `exterior-day.mp4` and `room-tour.mp4` clips (muted, play on request), and 3 public Instagram posts from [@vasudhastayinn](https://www.instagram.com/vasudhastayinn/) through Instagram's official embed. No stock imagery.
+- **Instagram limits:** without signing in, Instagram shows only three posts of the profile. Nothing was downloaded or copied from Instagram; the embeds load from Instagram only after the visitor asks (it may set its own cookies), and each card links to the original post.
+- **Accessibility:** wayfinder with `aria-current`, hotspots as disclosure buttons, viewer with focus trap / Esc / arrows / swipe, no audio ever autoplays, and reduced-motion users get a static portal (the button jumps straight to the first space).
 
 ## Accessibility
 
@@ -157,6 +171,7 @@ French has letters only: numbers and punctuation in French text fall back to Jos
 | **2. Real footage + Rooms & Gallery** | Hotel footage on Home (room tour section, mobile journey), Rooms list with filters and comparison, Room details (photo mosaic, lightbox, amenities, video tour, booking card), Gallery (filters, photos + videos, lightbox) | ✅ Done |
 | **3. Content & booking screens** | About, Offers, Location (map + landmarks), Contact (validated form, phone, WhatsApp, email), Policies & FAQ, five-step Booking flow with mock confirmation | ✅ Done |
 | **4. Polish & hand-off** | Accessibility and responsive audit, performance (Lighthouse), before/after screenshots of every page, Lighthouse report screenshots, final README, Vercel deploy steps | ✅ Done |
+| **5. Sneak Peek** | Gallery replaced by an immersive 2.5D walk-through: arch portal with camera-forward entry, six spaces in arch frames with hotspots and parallax, cinema video, Instagram embeds | ✅ Done |
 
 ## Screenshots & audits
 
@@ -170,7 +185,7 @@ Desktop at 1440px, mobile at 390px. "Before" is the current live site. The redes
 | About | [desktop](docs/screenshots/before/about-desktop.jpg) · [mobile](docs/screenshots/before/about-mobile.jpg) | [desktop](docs/screenshots/after/about-desktop.jpg) · [mobile](docs/screenshots/after/about-mobile.jpg) |
 | Rooms | [desktop](docs/screenshots/before/rooms-desktop.jpg) · [mobile](docs/screenshots/before/rooms-mobile.jpg) | [desktop](docs/screenshots/after/rooms-desktop.jpg) · [mobile](docs/screenshots/after/rooms-mobile.jpg) |
 | Room details | [desktop](docs/screenshots/before/room-details-desktop.jpg) · [mobile](docs/screenshots/before/room-details-mobile.jpg) | [desktop](docs/screenshots/after/room-details-desktop.jpg) · [mobile](docs/screenshots/after/room-details-mobile.jpg) |
-| Gallery | [desktop](docs/screenshots/before/gallery-desktop.jpg) · [mobile](docs/screenshots/before/gallery-mobile.jpg) | [desktop](docs/screenshots/after/gallery-desktop.jpg) · [mobile](docs/screenshots/after/gallery-mobile.jpg) |
+| Gallery → Sneak Peek | [desktop](docs/screenshots/before/gallery-desktop.jpg) · [mobile](docs/screenshots/before/gallery-mobile.jpg) | [desktop](docs/screenshots/after/sneak-peek-desktop.jpg) · [mobile](docs/screenshots/after/sneak-peek-mobile.jpg) |
 | Offers | [desktop](docs/screenshots/before/offers-desktop.jpg) · [mobile](docs/screenshots/before/offers-mobile.jpg) | [desktop](docs/screenshots/after/offers-desktop.jpg) · [mobile](docs/screenshots/after/offers-mobile.jpg) |
 | Location | [desktop](docs/screenshots/before/location-desktop.jpg) · [mobile](docs/screenshots/before/location-mobile.jpg) | [desktop](docs/screenshots/after/location-desktop.jpg) · [mobile](docs/screenshots/after/location-mobile.jpg) |
 | Contact | [desktop](docs/screenshots/before/contact-desktop.jpg) · [mobile](docs/screenshots/before/contact-mobile.jpg) | [desktop](docs/screenshots/after/contact-desktop.jpg) · [mobile](docs/screenshots/after/contact-mobile.jpg) |
@@ -192,7 +207,7 @@ Lighthouse 13, production build served locally. Full report screenshots for ever
 | about | `/about` | mobile | 85 | 100 | 100 | 100 |
 | rooms | `/rooms` | mobile | 85 | 100 | 100 | 100 |
 | room-details | `/rooms/suite` | mobile | 83 | 100 | 100 | 100 |
-| gallery | `/gallery` | mobile | 93 | 100 | 100 | 100 |
+| sneak-peek | `/sneak-peek` | mobile | 100 | 100 | 100 | 100 |
 | offers | `/offers` | mobile | 96 | 100 | 100 | 100 |
 | location | `/location` | mobile | 83 | 100 | 100 | 100 |
 | contact | `/contact` | mobile | 92 | 100 | 100 | 100 |
@@ -202,7 +217,7 @@ Lighthouse 13, production build served locally. Full report screenshots for ever
 | about | `/about` | desktop | 100 | 100 | 100 | 100 |
 | rooms | `/rooms` | desktop | 100 | 100 | 100 | 100 |
 | room-details | `/rooms/suite` | desktop | 100 | 100 | 100 | 100 |
-| gallery | `/gallery` | desktop | 100 | 100 | 100 | 100 |
+| sneak-peek | `/sneak-peek` | desktop | 100 | 100 | 100 | 100 |
 | offers | `/offers` | desktop | 100 | 100 | 100 | 100 |
 | location | `/location` | desktop | 100 | 100 | 100 | 100 |
 | contact | `/contact` | desktop | 100 | 100 | 100 | 100 |
@@ -231,8 +246,8 @@ Source: a 24 s portrait recording (450×798) supplied by the client. It was trim
 
 | File | Source range | Size | Use |
 |---|---|---|---|
-| `room-tour.mp4` | 0.0–18.4 s | 3.8 MB | Home room tour, mobile journey, room pages, gallery |
-| `exterior-day.mp4` | 18.55–20.6 s | 0.7 MB | Mobile journey opening, gallery |
+| `room-tour.mp4` | 0.0–18.4 s | 3.8 MB | Home room tour, mobile journey, room pages, Sneak Peek (Hotel Experience) |
+| `exterior-day.mp4` | 18.55–20.6 s | 0.7 MB | Mobile journey opening, Sneak Peek (Grand Entrance) |
 
 The promotional poster (21 s, different phone numbers) and the puja clip (22–24 s) were left out. To drop in higher-quality originals later, replace the files at the same paths and regenerate the `*-poster.jpg` frames.
 

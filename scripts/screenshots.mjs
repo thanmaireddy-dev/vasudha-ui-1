@@ -19,7 +19,7 @@ const pages = [
   ["about", "/about"],
   ["rooms", "/rooms"],
   ["room-details", "/rooms/suite"],
-  ["gallery", "/gallery"],
+  ["sneak-peek", "/sneak-peek"],
   ["offers", "/offers"],
   ["location", "/location"],
   ["contact", "/contact"],

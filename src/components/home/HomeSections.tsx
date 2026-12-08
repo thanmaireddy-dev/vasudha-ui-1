@@ -236,8 +236,8 @@ export function GalleryStrip() {
             <SectionHeading id="gal-h" eyebrow="A closer look" title="Picture your stay." />
           </Reveal>
           <Reveal delay={100}>
-            <ButtonLink href="/gallery" variant="outline" arrow>
-              View gallery
+            <ButtonLink href="/sneak-peek" variant="outline" arrow>
+              Take a sneak peek
             </ButtonLink>
           </Reveal>
         </div>

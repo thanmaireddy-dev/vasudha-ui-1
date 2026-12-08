@@ -10,7 +10,7 @@ import { Launcher } from "chrome-launcher";
 const require = createRequire(import.meta.url);
 const axeSource = await fs.readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const BASE = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/$/, "");
-const routes = ["/", "/about", "/rooms", "/rooms/deluxe", "/rooms/executive", "/rooms/suite", "/gallery", "/offers", "/location", "/contact", "/policies", "/booking", "/booking?checkin=2027-01-10&checkout=2027-01-12&guests=2&room=suite", "/missing-page"];
+const routes = ["/", "/about", "/rooms", "/rooms/deluxe", "/rooms/executive", "/rooms/suite", "/sneak-peek", "/offers", "/location", "/contact", "/policies", "/booking", "/booking?checkin=2027-01-10&checkout=2027-01-12&guests=2&room=suite", "/missing-page"];
 const widths = [320, 375, 768, 1024, 1440];
 
 const browser = await puppeteer.launch({

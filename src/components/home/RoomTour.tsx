@@ -119,8 +119,8 @@ export function RoomTour() {
             <ButtonLink href="/rooms" arrow>
               Choose your room
             </ButtonLink>
-            <ButtonLink href="/gallery" variant="outlineLight">
-              Full gallery
+            <ButtonLink href="/sneak-peek" variant="outlineLight">
+              Sneak peek
             </ButtonLink>
           </div>
         </div>
